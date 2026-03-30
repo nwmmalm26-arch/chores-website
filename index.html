@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>רשימת משימות ניקיון פסח</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #f8f5f0;
+  color: #1a1a1a;
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.day-section {
+  margin-top: 32px;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-header h2 {
+  font-size: 1.5rem;
+  color: #1a1a1a;
+}
+
+.day-subtitle {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: normal;
+}
+
+.btn-select-all {
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-select-all:hover { background: #6d28d9; }
+
+.person-card {
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-right: 5px solid;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.person-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.person-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+
+.person-hours {
+  font-size: 0.85rem;
+  color: #666;
+  direction: ltr;
+  text-align: left;
+}
+
+.progress-bar {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.task-list { list-style: none; }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  gap: 10px;
+}
+
+.task-item:last-child { border-bottom: none; }
+
+.task-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  accent-color: var(--person-color);
+  cursor: pointer;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.task-time {
+  font-size: 0.8rem;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* Person colors */
+.person-card[data-person="אבא"] { border-color: #3B82F6; --person-color: #3B82F6; }
+.person-card[data-person="אבא"] .person-name { color: #3B82F6; }
+.person-card[data-person="אבא"] .progress-fill { background: #3B82F6; }
+
+.person-card[data-person="בן"] { border-color: #10B981; --person-color: #10B981; }
+.person-card[data-person="בן"] .person-name { color: #10B981; }
+.person-card[data-person="בן"] .progress-fill { background: #10B981; }
+
+.person-card[data-person="נועם"] { border-color: #8B5CF6; --person-color: #8B5CF6; }
+.person-card[data-person="נועם"] .person-name { color: #8B5CF6; }
+.person-card[data-person="נועם"] .progress-fill { background: #8B5CF6; }
+
+.person-card[data-person="אמא"] { border-color: #EC4899; --person-color: #EC4899; }
+.person-card[data-person="אמא"] .person-name { color: #EC4899; }
+.person-card[data-person="אמא"] .progress-fill { background: #EC4899; }
+
+.person-card[data-person="איתן"] { border-color: #F59E0B; --person-color: #F59E0B; }
+.person-card[data-person="איתן"] .person-name { color: #F59E0B; }
+.person-card[data-person="איתן"] .progress-fill { background: #F59E0B; }
+</style>
+</head>
+<body>
+
+<main id="app"></main>
+
+<script>
+const data = [
+  {
+    day: 'יום ראשון',
+    subtitle: 'החל מ-14:00',
+    persons: [
+      {
+        name: 'אבא',
+        tasks: [
+          { text: 'לנקות כיריים', minutes: 60 },
+          { text: 'לנקות חלון מטבח', minutes: 30 },
+          { text: 'לנקות חלונות חדר ילדים למעלה', minutes: 30 },
+        ]
+      },
+      {
+        name: 'בן',
+        tasks: [
+          { text: 'לנקות ארון מתחת לאי', minutes: 60 },
+          { text: 'לנקות מאחורי ומעל המקרר', minutes: 30 },
+          { text: 'לנקות 3 מגירות סירים', minutes: 60 },
+          { text: 'לנקות שטיח הילדים', minutes: 15 },
+        ]
+      },
+      {
+        name: 'נועם',
+        tasks: [
+          { text: 'לנקות תנורים', minutes: 60 },
+          { text: 'לנקות ספה (בד, כריות, ספגות)', minutes: 45 },
+          { text: 'לנקות מדיח כלים', minutes: 30 },
+        ]
+      },
+      {
+        name: 'אמא',
+        tasks: [
+          { text: 'לנקות מגירת מגבות + מגירה פנימית', minutes: 30 },
+          { text: 'לנקות מגירת זכוכיות ופלסטיקים', minutes: 45 },
+          { text: 'לנקות קלפות', minutes: 30 },
+          { text: 'לנקות מקלחת קומה תחתונה + עובש בתקרה', minutes: 90 },
+        ]
+      }
+    ]
+  },
+  {
+    day: 'יום שני',
+    subtitle: 'כל היום',
+    persons: [
+      {
+        name: 'בן',
+        tasks: [
+          { text: 'לנקות מזווה ליד המקרר (+ איתן)', minutes: 60 },
+          { text: 'לנקות מזווה ליד התנורים (+ איתן)', minutes: 60 },
+          { text: 'לנקות מקרר גדול (+ איתן)', minutes: 90 },
+        ]
+      },
+      {
+        name: 'נועם',
+        tasks: [
+          { text: 'לנקות מיקרוגל', minutes: 30 },
+          { text: 'לנקות מקפיא חיצוני', minutes: 60 },
+          { text: 'לנקות מקרר קטן חיצוני (+ איתן)', minutes: 60 },
+        ]
+      },
+      {
+        name: 'איתן',
+        tasks: [
+          { text: 'לנקות מגירת תבלינים ושמנים', minutes: 30 },
+          { text: 'לנקות מגירה מתחת לכיור', minutes: 30 },
+        ]
+      },
+      {
+        name: 'אמא',
+        tasks: [
+          { text: 'לנקות מקלחת הורים', minutes: 90 },
+          { text: 'לנקות מקלחת ילדים', minutes: 90 },
+        ]
+      }
+    ]
+  },
+  {
+    day: 'יום שלישי',
+    subtitle: 'עד 23:00',
+    persons: [
+      {
+        name: 'אמא',
+        tasks: [
+          { text: 'לנקות שטיח הילדים', minutes: 30 },
+          { text: 'לעבור על חדר ההורים עם אקונומיקה', minutes: 30 },
+        ]
+      }
+    ]
+  }
+];
+
+function formatHours(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h === 0) return m + ' דק׳';
+  if (m === 0) return h + (h === 1 ? ' שעה' : ' שעות');
+  return h + (h === 1 ? ' שעה' : ' שעות') + ' ו-' + m + ' דק׳';
+}
+
+function formatCompact(minutes) {
+  const h = minutes / 60;
+  if (Number.isInteger(h)) return h + (h === 1 ? ' שעה' : ' שעות');
+  return h.toFixed(1).replace('.0', '') + ' שעות';
+}
+
+function taskId(dayIdx, personIdx, taskIdx) {
+  return 'pesach_' + dayIdx + '_' + personIdx + '_' + taskIdx;
+}
+
+function isChecked(id) {
+  return localStorage.getItem(id) === '1';
+}
+
+function setChecked(id, val) {
+  if (val) localStorage.setItem(id, '1');
+  else localStorage.removeItem(id);
+}
+
+function updatePersonStats(dayIdx, personIdx, person) {
+  const card = document.querySelector('[data-card="' + dayIdx + '-' + personIdx + '"]');
+  if (!card) return;
+  let doneMin = 0;
+  let totalMin = 0;
+  person.tasks.forEach(function(task, ti) {
+    totalMin += task.minutes;
+    if (isChecked(taskId(dayIdx, personIdx, ti))) doneMin += task.minutes;
+  });
+  const hoursEl = card.querySelector('.person-hours');
+  hoursEl.textContent = formatHours(doneMin) + ' / ' + formatHours(totalMin);
+  const fillEl = card.querySelector('.progress-fill');
+  fillEl.style.width = (totalMin > 0 ? (doneMin / totalMin * 100) : 0) + '%';
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+
+  data.forEach(function(day, di) {
+    html += '<section class="day-section">';
+    html += '<div class="day-header">';
+    html += '<div><h2>' + day.day + '</h2><span class="day-subtitle">' + day.subtitle + '</span></div>';
+    html += '<button class="btn-select-all" data-day="' + di + '">סמן הכל</button>';
+    html += '</div>';
+
+    day.persons.forEach(function(person, pi) {
+      const totalMin = person.tasks.reduce(function(s, t) { return s + t.minutes; }, 0);
+      html += '<div class="person-card" data-person="' + person.name + '" data-card="' + di + '-' + pi + '">';
+      html += '<div class="person-header">';
+      html += '<span class="person-name">' + person.name + ' (~' + formatCompact(totalMin) + ')</span>';
+      html += '<span class="person-hours">0 דק׳ / ' + formatHours(totalMin) + '</span>';
+      html += '</div>';
+      html += '<div class="progress-bar"><div class="progress-fill"></div></div>';
+      html += '<ul class="task-list">';
+
+      person.tasks.forEach(function(task, ti) {
+        const id = taskId(di, pi, ti);
+        const checked = isChecked(id);
+        html += '<li class="task-item' + (checked ? ' done' : '') + '">';
+        html += '<input type="checkbox" id="' + id + '"' + (checked ? ' checked' : '') + '>';
+        html += '<label class="task-text" for="' + id + '">' + task.text + '</label>';
+        html += '<span class="task-time">' + task.minutes + ' דק׳</span>';
+        html += '</li>';
+      });
+
+      html += '</ul></div>';
+    });
+
+    html += '</section>';
+  });
+
+  app.innerHTML = html;
+
+  // Update all stats
+  data.forEach(function(day, di) {
+    day.persons.forEach(function(person, pi) {
+      updatePersonStats(di, pi, person);
+    });
+  });
+
+  // Checkbox listeners
+  document.querySelectorAll('.task-item input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      const id = this.id;
+      setChecked(id, this.checked);
+      this.closest('.task-item').classList.toggle('done', this.checked);
+      // Find day/person indices from id
+      const parts = id.replace('pesach_', '').split('_');
+      const di = parseInt(parts[0]);
+      const pi = parseInt(parts[1]);
+      updatePersonStats(di, pi, data[di].persons[pi]);
+    });
+  });
+
+  // Select all buttons
+  document.querySelectorAll('.btn-select-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const di = parseInt(this.dataset.day);
+      const section = this.closest('.day-section');
+      const checkboxes = section.querySelectorAll('input[type="checkbox"]');
+      const allChecked = Array.from(checkboxes).every(function(cb) { return cb.checked; });
+      checkboxes.forEach(function(cb) {
+        cb.checked = !allChecked;
+        setChecked(cb.id, !allChecked);
+        cb.closest('.task-item').classList.toggle('done', !allChecked);
+      });
+      data[di].persons.forEach(function(person, pi) {
+        updatePersonStats(di, pi, person);
+      });
+      this.textContent = allChecked ? 'סמן הכל' : 'בטל הכל';
+    });
+  });
+}
+
+render();
+</script>
+</body>
+</html>
