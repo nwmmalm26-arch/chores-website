@@ -1,10 +1,12 @@
 {
   "whale_wallets": [
-    { "name": "Magamyman", "address": "0x0000000000000000000000000000000000000001", "trust_level": "high" },
-    { "name": "Flipfloppity", "address": "0x0000000000000000000000000000000000000002", "trust_level": "high" },
-    { "name": "anoin123", "address": "0x0000000000000000000000000000000000000003", "trust_level": "medium" }
+    { "name": "Theo4", "address": "0xd91cfBfB5A1e593370E5B6EF2400d7e18811e344", "trust_level": "high" },
+    { "name": "Fredi9999", "address": "0x1057Eea23B40a6F77e96FD1f4f2e29aA1C9C4731", "trust_level": "high" },
+    { "name": "PredictoorMax", "address": "0x289B201F4EB35ba805cE42bBf5bccD9153041b82", "trust_level": "high" },
+    { "name": "SilverBullet", "address": "0x52c8FF44260056f896e20D8a43610DD88f05701B", "trust_level": "high" },
+    { "name": "Domer76", "address": "0x0631f59AB49f5E56cf5A43Dbf1f42C85f03c5391", "trust_level": "medium" }
   ],
   "bot_watchlist": [
-    { "name": "ScottyNooo", "address": "0x0000000000000000000000000000000000000004", "is_bot": true }
+    { "name": "SuspectBot1", "address": "0x0000000000000000000000000000000000000004", "is_bot": true }
   ]
 }
