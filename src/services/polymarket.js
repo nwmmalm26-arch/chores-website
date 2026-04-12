@@ -43,8 +43,15 @@ async function fetchFromGamma(minVolume) {
 
       if (!data || !data.length) break;
 
+      // Debug: log first market to see actual field names
+      if (offset === 0 && data.length > 0) {
+        const sample = data[0];
+        logger.info(`[Gamma] Sample market fields: ${Object.keys(sample).join(', ')}`);
+        logger.info(`[Gamma] Sample: question="${sample.question}", volume="${sample.volume}", volumeNum="${sample.volumeNum}", liquidity="${sample.liquidity}", volume24hr="${sample.volume24hr}"`);
+      }
+
       for (const m of data) {
-        const vol = parseFloat(m.volume || 0);
+        const vol = parseFloat(m.volume || m.volumeNum || m.volume24hr || 0);
         if (vol >= minVolume) {
           markets.push(normalizeMarket(m));
         } else {
@@ -114,7 +121,7 @@ function normalizeMarket(m) {
   return {
     conditionId: m.conditionId || m.condition_id,
     question: m.question,
-    volume: parseFloat(m.volume || m.volumeNum || 0),
+    volume: parseFloat(m.volume || m.volumeNum || m.volume24hr || 0),
     outcomePrices: m.outcomePrices,
     outcomes: m.outcomes,
     endDate: m.endDate || m.end_date_iso,
