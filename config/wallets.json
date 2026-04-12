@@ -1,0 +1,10 @@
+{
+  "whale_wallets": [
+    { "name": "Magamyman", "address": "0x0000000000000000000000000000000000000001", "trust_level": "high" },
+    { "name": "Flipfloppity", "address": "0x0000000000000000000000000000000000000002", "trust_level": "high" },
+    { "name": "anoin123", "address": "0x0000000000000000000000000000000000000003", "trust_level": "medium" }
+  ],
+  "bot_watchlist": [
+    { "name": "ScottyNooo", "address": "0x0000000000000000000000000000000000000004", "is_bot": true }
+  ]
+}
